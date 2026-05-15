@@ -1,0 +1,15 @@
+[2026-05-12T15:24:51.842+0000] {taskinstance.py:1956} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: news_pipeline_batch.scrape_sources scheduled__2026-05-12T14:00:00+00:00 [queued]>
+[2026-05-12T15:24:51.900+0000] {taskinstance.py:1956} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: news_pipeline_batch.scrape_sources scheduled__2026-05-12T14:00:00+00:00 [queued]>
+[2026-05-12T15:24:51.902+0000] {taskinstance.py:2170} INFO - Starting attempt 1 of 3
+[2026-05-12T15:24:51.995+0000] {taskinstance.py:2191} INFO - Executing <Task(PythonOperator): scrape_sources> on 2026-05-12 14:00:00+00:00
+[2026-05-12T15:24:52.019+0000] {standard_task_runner.py:60} INFO - Started process 173 to run task
+[2026-05-12T15:24:52.033+0000] {standard_task_runner.py:87} INFO - Running: ['***', 'tasks', 'run', 'news_pipeline_batch', 'scrape_sources', 'scheduled__2026-05-12T14:00:00+00:00', '--job-id', '2', '--raw', '--subdir', 'DAGS_FOLDER/news_batch_pipeline.py', '--cfg-path', '/tmp/tmpw89rn3qj']
+[2026-05-12T15:24:52.039+0000] {standard_task_runner.py:88} INFO - Job 2: Subtask scrape_sources
+[2026-05-12T15:24:52.414+0000] {task_command.py:423} INFO - Running <TaskInstance: news_pipeline_batch.scrape_sources scheduled__2026-05-12T14:00:00+00:00 [running]> on host d51818e49bc7
+[2026-05-12T15:24:52.871+0000] {taskinstance.py:2480} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='news-platform' AIRFLOW_CTX_DAG_ID='news_pipeline_batch' AIRFLOW_CTX_TASK_ID='scrape_sources' AIRFLOW_CTX_EXECUTION_DATE='2026-05-12T14:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='scheduled__2026-05-12T14:00:00+00:00'
+[2026-05-12T15:24:52.876+0000] {news_batch_pipeline.py:43} INFO - 🕷️ Démarrage du scraping...
+[2026-05-12T15:24:52.882+0000] {news_batch_pipeline.py:47} INFO - Collecte pour la date : 2026-05-12
+[2026-05-12T15:24:52.883+0000] {python.py:201} INFO - Done. Returned value was: {'status': 'ok', 'date': '2026-05-12'}
+[2026-05-12T15:24:53.021+0000] {taskinstance.py:1138} INFO - Marking task as SUCCESS. dag_id=news_pipeline_batch, task_id=scrape_sources, execution_date=20260512T140000, start_date=20260512T152451, end_date=20260512T152453
+[2026-05-12T15:24:53.114+0000] {local_task_job_runner.py:234} INFO - Task exited with return code 0
+[2026-05-12T15:24:53.217+0000] {taskinstance.py:3280} INFO - 1 downstream tasks scheduled from follow-on schedule check

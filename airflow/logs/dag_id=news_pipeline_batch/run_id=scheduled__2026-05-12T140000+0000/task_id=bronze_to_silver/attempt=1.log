@@ -1,0 +1,25 @@
+[2026-05-12T15:24:54.654+0000] {taskinstance.py:1956} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: news_pipeline_batch.bronze_to_silver scheduled__2026-05-12T14:00:00+00:00 [queued]>
+[2026-05-12T15:24:54.682+0000] {taskinstance.py:1956} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: news_pipeline_batch.bronze_to_silver scheduled__2026-05-12T14:00:00+00:00 [queued]>
+[2026-05-12T15:24:54.684+0000] {taskinstance.py:2170} INFO - Starting attempt 1 of 3
+[2026-05-12T15:24:54.719+0000] {taskinstance.py:2191} INFO - Executing <Task(PythonOperator): bronze_to_silver> on 2026-05-12 14:00:00+00:00
+[2026-05-12T15:24:54.728+0000] {standard_task_runner.py:60} INFO - Started process 182 to run task
+[2026-05-12T15:24:54.737+0000] {standard_task_runner.py:87} INFO - Running: ['***', 'tasks', 'run', 'news_pipeline_batch', 'bronze_to_silver', 'scheduled__2026-05-12T14:00:00+00:00', '--job-id', '3', '--raw', '--subdir', 'DAGS_FOLDER/news_batch_pipeline.py', '--cfg-path', '/tmp/tmpdo696ku6']
+[2026-05-12T15:24:54.741+0000] {standard_task_runner.py:88} INFO - Job 3: Subtask bronze_to_silver
+[2026-05-12T15:24:54.979+0000] {task_command.py:423} INFO - Running <TaskInstance: news_pipeline_batch.bronze_to_silver scheduled__2026-05-12T14:00:00+00:00 [running]> on host d51818e49bc7
+[2026-05-12T15:24:55.402+0000] {taskinstance.py:2480} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='news-platform' AIRFLOW_CTX_DAG_ID='news_pipeline_batch' AIRFLOW_CTX_TASK_ID='bronze_to_silver' AIRFLOW_CTX_EXECUTION_DATE='2026-05-12T14:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='scheduled__2026-05-12T14:00:00+00:00'
+[2026-05-12T15:24:55.409+0000] {news_batch_pipeline.py:61} INFO - 🔄 Transformation Bronze → Silver...
+[2026-05-12T15:24:55.440+0000] {taskinstance.py:2698} ERROR - Task failed with exception
+Traceback (most recent call last):
+  File "/home/airflow/.local/lib/python3.8/site-packages/airflow/models/taskinstance.py", line 433, in _execute_task
+    result = execute_callable(context=context, **execute_callable_kwargs)
+  File "/home/airflow/.local/lib/python3.8/site-packages/airflow/operators/python.py", line 199, in execute
+    return_value = self.execute_callable()
+  File "/home/airflow/.local/lib/python3.8/site-packages/airflow/operators/python.py", line 216, in execute_callable
+    return self.python_callable(*self.op_args, **self.op_kwargs)
+  File "/opt/airflow/dags/news_batch_pipeline.py", line 63, in task_bronze_to_silver
+    from minio import Minio
+ModuleNotFoundError: No module named 'minio'
+[2026-05-12T15:24:55.516+0000] {taskinstance.py:1138} INFO - Marking task as UP_FOR_RETRY. dag_id=news_pipeline_batch, task_id=bronze_to_silver, execution_date=20260512T140000, start_date=20260512T152454, end_date=20260512T152455
+[2026-05-12T15:24:55.568+0000] {standard_task_runner.py:107} ERROR - Failed to execute job 3 for task bronze_to_silver (No module named 'minio'; 182)
+[2026-05-12T15:24:55.601+0000] {local_task_job_runner.py:234} INFO - Task exited with return code 1
+[2026-05-12T15:24:55.730+0000] {taskinstance.py:3280} INFO - 0 downstream tasks scheduled from follow-on schedule check

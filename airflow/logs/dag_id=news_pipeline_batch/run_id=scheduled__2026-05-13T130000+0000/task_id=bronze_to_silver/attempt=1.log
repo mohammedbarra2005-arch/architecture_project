@@ -1,0 +1,80 @@
+[2026-05-13T14:00:02.156+0000] {taskinstance.py:1956} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: news_pipeline_batch.bronze_to_silver scheduled__2026-05-13T13:00:00+00:00 [queued]>
+[2026-05-13T14:00:02.185+0000] {taskinstance.py:1956} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: news_pipeline_batch.bronze_to_silver scheduled__2026-05-13T13:00:00+00:00 [queued]>
+[2026-05-13T14:00:02.186+0000] {taskinstance.py:2170} INFO - Starting attempt 1 of 3
+[2026-05-13T14:00:02.226+0000] {taskinstance.py:2191} INFO - Executing <Task(PythonOperator): bronze_to_silver> on 2026-05-13 13:00:00+00:00
+[2026-05-13T14:00:02.242+0000] {standard_task_runner.py:60} INFO - Started process 785 to run task
+[2026-05-13T14:00:02.251+0000] {standard_task_runner.py:87} INFO - Running: ['***', 'tasks', 'run', 'news_pipeline_batch', 'bronze_to_silver', 'scheduled__2026-05-13T13:00:00+00:00', '--job-id', '225', '--raw', '--subdir', 'DAGS_FOLDER/news_batch_pipeline.py', '--cfg-path', '/tmp/tmpxf1o1ivv']
+[2026-05-13T14:00:02.258+0000] {standard_task_runner.py:88} INFO - Job 225: Subtask bronze_to_silver
+[2026-05-13T14:00:02.487+0000] {task_command.py:423} INFO - Running <TaskInstance: news_pipeline_batch.bronze_to_silver scheduled__2026-05-13T13:00:00+00:00 [running]> on host b0e1400224ed
+[2026-05-13T14:00:02.685+0000] {taskinstance.py:2480} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='news-platform' AIRFLOW_CTX_DAG_ID='news_pipeline_batch' AIRFLOW_CTX_TASK_ID='bronze_to_silver' AIRFLOW_CTX_EXECUTION_DATE='2026-05-13T13:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='scheduled__2026-05-13T13:00:00+00:00'
+[2026-05-13T14:00:02.687+0000] {news_batch_pipeline.py:47} INFO - 🔄 Bronze → Silver...
+[2026-05-13T14:00:03.259+0000] {taskinstance.py:2698} ERROR - Task failed with exception
+Traceback (most recent call last):
+  File "/home/airflow/.local/lib/python3.8/site-packages/airflow/models/taskinstance.py", line 433, in _execute_task
+    result = execute_callable(context=context, **execute_callable_kwargs)
+  File "/home/airflow/.local/lib/python3.8/site-packages/airflow/operators/python.py", line 199, in execute
+    return_value = self.execute_callable()
+  File "/home/airflow/.local/lib/python3.8/site-packages/airflow/operators/python.py", line 216, in execute_callable
+    return self.python_callable(*self.op_args, **self.op_kwargs)
+  File "/opt/airflow/dags/news_batch_pipeline.py", line 106, in task_bronze_to_silver
+    minio.put_object(
+  File "/home/airflow/.local/lib/python3.8/site-packages/minio/api.py", line 1930, in put_object
+    raise exc
+  File "/home/airflow/.local/lib/python3.8/site-packages/minio/api.py", line 1855, in put_object
+    raise IOError(
+OSError: stream having not enough data;expected: 985596, got: 507029 bytes
+[2026-05-13T14:00:03.289+0000] {taskinstance.py:1138} INFO - Marking task as UP_FOR_RETRY. dag_id=news_pipeline_batch, task_id=bronze_to_silver, execution_date=20260513T130000, start_date=20260513T140002, end_date=20260513T140003
+[2026-05-13T14:00:03.321+0000] {standard_task_runner.py:107} ERROR - Failed to execute job 225 for task bronze_to_silver (stream having not enough data;expected: 985596, got: 507029 bytes; 785)
+[2026-05-13T14:00:03.351+0000] {local_task_job_runner.py:234} INFO - Task exited with return code 1
+[2026-05-13T14:00:03.406+0000] {taskinstance.py:3280} INFO - 0 downstream tasks scheduled from follow-on schedule check
+[2026-05-13T14:44:03.312+0000] {taskinstance.py:1956} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: news_pipeline_batch.bronze_to_silver scheduled__2026-05-13T13:00:00+00:00 [queued]>
+[2026-05-13T14:44:03.323+0000] {taskinstance.py:1956} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: news_pipeline_batch.bronze_to_silver scheduled__2026-05-13T13:00:00+00:00 [queued]>
+[2026-05-13T14:44:03.324+0000] {taskinstance.py:2170} INFO - Starting attempt 1 of 3
+[2026-05-13T14:44:03.342+0000] {taskinstance.py:2191} INFO - Executing <Task(PythonOperator): bronze_to_silver> on 2026-05-13 13:00:00+00:00
+[2026-05-13T14:44:03.347+0000] {standard_task_runner.py:60} INFO - Started process 193 to run task
+[2026-05-13T14:44:03.350+0000] {standard_task_runner.py:87} INFO - Running: ['***', 'tasks', 'run', 'news_pipeline_batch', 'bronze_to_silver', 'scheduled__2026-05-13T13:00:00+00:00', '--job-id', '241', '--raw', '--subdir', 'DAGS_FOLDER/news_batch_pipeline.py', '--cfg-path', '/tmp/tmpmzce99f8']
+[2026-05-13T14:44:03.352+0000] {standard_task_runner.py:88} INFO - Job 241: Subtask bronze_to_silver
+[2026-05-13T14:44:03.438+0000] {task_command.py:423} INFO - Running <TaskInstance: news_pipeline_batch.bronze_to_silver scheduled__2026-05-13T13:00:00+00:00 [running]> on host b0e1400224ed
+[2026-05-13T14:44:03.577+0000] {taskinstance.py:2480} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='news-platform' AIRFLOW_CTX_DAG_ID='news_pipeline_batch' AIRFLOW_CTX_TASK_ID='bronze_to_silver' AIRFLOW_CTX_EXECUTION_DATE='2026-05-13T13:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='scheduled__2026-05-13T13:00:00+00:00'
+[2026-05-13T14:44:03.578+0000] {news_batch_pipeline.py:47} INFO - 🔄 Bronze → Silver...
+[2026-05-13T14:44:03.761+0000] {news_batch_pipeline.py:74} INFO - 📦 Bronze files found: 35
+[2026-05-13T14:44:03.762+0000] {news_batch_pipeline.py:81} INFO - 📄 Processing: 2026/05/13/barlamane/010113.json
+[2026-05-13T14:44:03.767+0000] {news_batch_pipeline.py:81} INFO - 📄 Processing: 2026/05/13/barlamane/071440.json
+[2026-05-13T14:44:03.772+0000] {news_batch_pipeline.py:81} INFO - 📄 Processing: 2026/05/13/barlamane/084204.json
+[2026-05-13T14:44:03.777+0000] {news_batch_pipeline.py:81} INFO - 📄 Processing: 2026/05/13/barlamane/085752.json
+[2026-05-13T14:44:03.782+0000] {news_batch_pipeline.py:81} INFO - 📄 Processing: 2026/05/13/barlamane/091150.json
+[2026-05-13T14:44:03.787+0000] {news_batch_pipeline.py:81} INFO - 📄 Processing: 2026/05/13/barlamane/092227.json
+[2026-05-13T14:44:03.792+0000] {news_batch_pipeline.py:81} INFO - 📄 Processing: 2026/05/13/barlamane/102311.json
+[2026-05-13T14:44:03.797+0000] {news_batch_pipeline.py:81} INFO - 📄 Processing: 2026/05/13/barlamane/112355.json
+[2026-05-13T14:44:03.802+0000] {news_batch_pipeline.py:81} INFO - 📄 Processing: 2026/05/13/barlamane/130450.json
+[2026-05-13T14:44:03.806+0000] {news_batch_pipeline.py:81} INFO - 📄 Processing: 2026/05/13/barlamane/132854.json
+[2026-05-13T14:44:03.811+0000] {news_batch_pipeline.py:81} INFO - 📄 Processing: 2026/05/13/barlamane/142908.json
+[2026-05-13T14:44:03.816+0000] {news_batch_pipeline.py:81} INFO - 📄 Processing: 2026/05/13/barlamane/144307.json
+[2026-05-13T14:44:03.821+0000] {news_batch_pipeline.py:81} INFO - 📄 Processing: 2026/05/13/bbc_arabic/010119.json
+[2026-05-13T14:44:03.828+0000] {news_batch_pipeline.py:81} INFO - 📄 Processing: 2026/05/13/bbc_arabic/071449.json
+[2026-05-13T14:44:03.836+0000] {news_batch_pipeline.py:81} INFO - 📄 Processing: 2026/05/13/bbc_arabic/084211.json
+[2026-05-13T14:44:03.843+0000] {news_batch_pipeline.py:81} INFO - 📄 Processing: 2026/05/13/bbc_arabic/085758.json
+[2026-05-13T14:44:03.851+0000] {news_batch_pipeline.py:81} INFO - 📄 Processing: 2026/05/13/bbc_arabic/091156.json
+[2026-05-13T14:44:03.858+0000] {news_batch_pipeline.py:81} INFO - 📄 Processing: 2026/05/13/bbc_arabic/092233.json
+[2026-05-13T14:44:03.865+0000] {news_batch_pipeline.py:81} INFO - 📄 Processing: 2026/05/13/bbc_arabic/102316.json
+[2026-05-13T14:44:03.872+0000] {news_batch_pipeline.py:81} INFO - 📄 Processing: 2026/05/13/bbc_arabic/112400.json
+[2026-05-13T14:44:03.879+0000] {news_batch_pipeline.py:81} INFO - 📄 Processing: 2026/05/13/bbc_arabic/130456.json
+[2026-05-13T14:44:03.886+0000] {news_batch_pipeline.py:81} INFO - 📄 Processing: 2026/05/13/bbc_arabic/132859.json
+[2026-05-13T14:44:03.893+0000] {news_batch_pipeline.py:81} INFO - 📄 Processing: 2026/05/13/bbc_arabic/142914.json
+[2026-05-13T14:44:03.900+0000] {news_batch_pipeline.py:81} INFO - 📄 Processing: 2026/05/13/bbc_arabic/144313.json
+[2026-05-13T14:44:03.908+0000] {news_batch_pipeline.py:81} INFO - 📄 Processing: 2026/05/13/hespress/071435.json
+[2026-05-13T14:44:03.913+0000] {news_batch_pipeline.py:81} INFO - 📄 Processing: 2026/05/13/hespress/084201.json
+[2026-05-13T14:44:03.918+0000] {news_batch_pipeline.py:81} INFO - 📄 Processing: 2026/05/13/hespress/085750.json
+[2026-05-13T14:44:03.924+0000] {news_batch_pipeline.py:81} INFO - 📄 Processing: 2026/05/13/hespress/091147.json
+[2026-05-13T14:44:03.930+0000] {news_batch_pipeline.py:81} INFO - 📄 Processing: 2026/05/13/hespress/092224.json
+[2026-05-13T14:44:03.937+0000] {news_batch_pipeline.py:81} INFO - 📄 Processing: 2026/05/13/hespress/102308.json
+[2026-05-13T14:44:03.943+0000] {news_batch_pipeline.py:81} INFO - 📄 Processing: 2026/05/13/hespress/112352.json
+[2026-05-13T14:44:03.951+0000] {news_batch_pipeline.py:81} INFO - 📄 Processing: 2026/05/13/hespress/130448.json
+[2026-05-13T14:44:03.958+0000] {news_batch_pipeline.py:81} INFO - 📄 Processing: 2026/05/13/hespress/132851.json
+[2026-05-13T14:44:03.964+0000] {news_batch_pipeline.py:81} INFO - 📄 Processing: 2026/05/13/hespress/142906.json
+[2026-05-13T14:44:03.970+0000] {news_batch_pipeline.py:81} INFO - 📄 Processing: 2026/05/13/hespress/144303.json
+[2026-05-13T14:44:04.060+0000] {news_batch_pipeline.py:182} INFO - ✅ Silver saved successfully: 492 articles
+[2026-05-13T14:44:04.063+0000] {python.py:201} INFO - Done. Returned value was: {'count': 492}
+[2026-05-13T14:44:04.148+0000] {taskinstance.py:1138} INFO - Marking task as SUCCESS. dag_id=news_pipeline_batch, task_id=bronze_to_silver, execution_date=20260513T130000, start_date=20260513T144403, end_date=20260513T144404
+[2026-05-13T14:44:04.206+0000] {local_task_job_runner.py:234} INFO - Task exited with return code 0
+[2026-05-13T14:44:04.274+0000] {taskinstance.py:3280} INFO - 0 downstream tasks scheduled from follow-on schedule check

@@ -1,0 +1,29 @@
+[2026-05-13T14:26:17.212+0000] {taskinstance.py:1956} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: news_pipeline_batch.bronze_to_silver manual__2026-05-13T14:26:14+00:00 [queued]>
+[2026-05-13T14:26:17.230+0000] {taskinstance.py:1956} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: news_pipeline_batch.bronze_to_silver manual__2026-05-13T14:26:14+00:00 [queued]>
+[2026-05-13T14:26:17.231+0000] {taskinstance.py:2170} INFO - Starting attempt 1 of 3
+[2026-05-13T14:26:17.256+0000] {taskinstance.py:2191} INFO - Executing <Task(PythonOperator): bronze_to_silver> on 2026-05-13 14:26:14+00:00
+[2026-05-13T14:26:17.262+0000] {standard_task_runner.py:60} INFO - Started process 176 to run task
+[2026-05-13T14:26:17.280+0000] {standard_task_runner.py:87} INFO - Running: ['***', 'tasks', 'run', 'news_pipeline_batch', 'bronze_to_silver', 'manual__2026-05-13T14:26:14+00:00', '--job-id', '230', '--raw', '--subdir', 'DAGS_FOLDER/news_batch_pipeline.py', '--cfg-path', '/tmp/tmpkp2h6kvy']
+[2026-05-13T14:26:17.295+0000] {standard_task_runner.py:88} INFO - Job 230: Subtask bronze_to_silver
+[2026-05-13T14:26:17.434+0000] {task_command.py:423} INFO - Running <TaskInstance: news_pipeline_batch.bronze_to_silver manual__2026-05-13T14:26:14+00:00 [running]> on host b0e1400224ed
+[2026-05-13T14:26:17.642+0000] {taskinstance.py:2480} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='news-platform' AIRFLOW_CTX_DAG_ID='news_pipeline_batch' AIRFLOW_CTX_TASK_ID='bronze_to_silver' AIRFLOW_CTX_EXECUTION_DATE='2026-05-13T14:26:14+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-05-13T14:26:14+00:00'
+[2026-05-13T14:26:17.646+0000] {news_batch_pipeline.py:47} INFO - 🔄 Bronze → Silver...
+[2026-05-13T14:26:18.176+0000] {taskinstance.py:2698} ERROR - Task failed with exception
+Traceback (most recent call last):
+  File "/home/airflow/.local/lib/python3.8/site-packages/airflow/models/taskinstance.py", line 433, in _execute_task
+    result = execute_callable(context=context, **execute_callable_kwargs)
+  File "/home/airflow/.local/lib/python3.8/site-packages/airflow/operators/python.py", line 199, in execute
+    return_value = self.execute_callable()
+  File "/home/airflow/.local/lib/python3.8/site-packages/airflow/operators/python.py", line 216, in execute_callable
+    return self.python_callable(*self.op_args, **self.op_kwargs)
+  File "/opt/airflow/dags/news_batch_pipeline.py", line 106, in task_bronze_to_silver
+    minio.put_object(
+  File "/home/airflow/.local/lib/python3.8/site-packages/minio/api.py", line 1930, in put_object
+    raise exc
+  File "/home/airflow/.local/lib/python3.8/site-packages/minio/api.py", line 1855, in put_object
+    raise IOError(
+OSError: stream having not enough data;expected: 985596, got: 507029 bytes
+[2026-05-13T14:26:18.202+0000] {taskinstance.py:1138} INFO - Marking task as UP_FOR_RETRY. dag_id=news_pipeline_batch, task_id=bronze_to_silver, execution_date=20260513T142614, start_date=20260513T142617, end_date=20260513T142618
+[2026-05-13T14:26:18.227+0000] {standard_task_runner.py:107} ERROR - Failed to execute job 230 for task bronze_to_silver (stream having not enough data;expected: 985596, got: 507029 bytes; 176)
+[2026-05-13T14:26:18.255+0000] {local_task_job_runner.py:234} INFO - Task exited with return code 1
+[2026-05-13T14:26:18.296+0000] {taskinstance.py:3280} INFO - 0 downstream tasks scheduled from follow-on schedule check

@@ -1,0 +1,15 @@
+[2026-05-12T17:10:33.150+0000] {taskinstance.py:1956} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: news_pipeline_batch.load_to_datawarehouse manual__2026-05-12T17:10:24.680628+00:00 [queued]>
+[2026-05-12T17:10:33.182+0000] {taskinstance.py:1956} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: news_pipeline_batch.load_to_datawarehouse manual__2026-05-12T17:10:24.680628+00:00 [queued]>
+[2026-05-12T17:10:33.184+0000] {taskinstance.py:2170} INFO - Starting attempt 1 of 3
+[2026-05-12T17:10:33.240+0000] {taskinstance.py:2191} INFO - Executing <Task(PythonOperator): load_to_datawarehouse> on 2026-05-12 17:10:24.680628+00:00
+[2026-05-12T17:10:33.253+0000] {standard_task_runner.py:60} INFO - Started process 345 to run task
+[2026-05-12T17:10:33.262+0000] {standard_task_runner.py:87} INFO - Running: ['***', 'tasks', 'run', 'news_pipeline_batch', 'load_to_datawarehouse', 'manual__2026-05-12T17:10:24.680628+00:00', '--job-id', '71', '--raw', '--subdir', 'DAGS_FOLDER/news_batch_pipeline.py', '--cfg-path', '/tmp/tmpun430w_4']
+[2026-05-12T17:10:33.268+0000] {standard_task_runner.py:88} INFO - Job 71: Subtask load_to_datawarehouse
+[2026-05-12T17:10:33.468+0000] {task_command.py:423} INFO - Running <TaskInstance: news_pipeline_batch.load_to_datawarehouse manual__2026-05-12T17:10:24.680628+00:00 [running]> on host d51818e49bc7
+[2026-05-12T17:10:33.791+0000] {taskinstance.py:2480} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='news-platform' AIRFLOW_CTX_DAG_ID='news_pipeline_batch' AIRFLOW_CTX_TASK_ID='load_to_datawarehouse' AIRFLOW_CTX_EXECUTION_DATE='2026-05-12T17:10:24.680628+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-05-12T17:10:24.680628+00:00'
+[2026-05-12T17:10:33.795+0000] {news_batch_pipeline.py:198} INFO - 📊 Chargement dans le Data Warehouse...
+[2026-05-12T17:10:34.064+0000] {news_batch_pipeline.py:247} INFO - ✅ Data Warehouse mis à jour pour 2026-05-12
+[2026-05-12T17:10:34.067+0000] {python.py:201} INFO - Done. Returned value was: None
+[2026-05-12T17:10:34.098+0000] {taskinstance.py:1138} INFO - Marking task as SUCCESS. dag_id=news_pipeline_batch, task_id=load_to_datawarehouse, execution_date=20260512T171024, start_date=20260512T171033, end_date=20260512T171034
+[2026-05-12T17:10:34.160+0000] {local_task_job_runner.py:234} INFO - Task exited with return code 0
+[2026-05-12T17:10:34.221+0000] {taskinstance.py:3280} INFO - 0 downstream tasks scheduled from follow-on schedule check
